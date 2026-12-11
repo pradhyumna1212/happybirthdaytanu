@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preload" as="image" href="images/web/tanu_full.jpg" />
+  <meta name="apple-mobile-web-app-title" content="Tanu 25" />
+  <meta name="format-detection" content="telephone=no, date=no" />
+  <title>Happy 25th Birthday Tanu 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0f0c14" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti"></canvas>
+  <div id="hearts-bg" aria-hidden="true"></div>
+
+  <!-- 1. Intro -->
+  <section id="intro" class="screen active">
+    <div class="gift" id="gift">
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+      <div class="gift-ribbon"></div>
+    </div>
+    <h2 class="soft">Hey Tanu… 🌸</h2>
+    <p class="muted">Twenty-five years of you — someone who adores you made something just for you.</p>
+    <button class="btn" id="openBtn">Open your surprise 🎁</button>
+    <p class="sound-tip">🔊 Turn your sound on for the full experience</p>
+  </section>
+
+  <!-- 2. Countdown -->
+  <section id="countdown" class="screen">
+    <div id="count" class="count">3</div>
+  </section>
+
+  <!-- 3. Main -->
+  <main id="main" class="screen">
+    <nav class="navbar" id="navbar" aria-label="Sections">
+      <a href="#top" class="nav-brand">Tanu 💖</a>
+      <div class="nav-links">
+        <a href="#top" class="nav-link nav-home"><span class="nav-ico">🎂</span><span class="nav-txt">Home</span></a>
+        <a href="#family" class="nav-link"><span class="nav-ico">💌</span><span class="nav-txt">Family &amp; Friends</span></a>
+        <a href="#aarti" class="nav-link"><span class="nav-ico">🪔</span><span class="nav-txt">Tanu Aarti</span></a>
+        <a href="#us" class="nav-link"><span class="nav-ico" id="usNavIco">🔒</span><span class="nav-txt">Us</span></a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="balloons" id="balloons"></div>
+      <figure class="hero-photo"><img src="images/web/tanu_full.jpg" alt="Tanu, smiling in a black saree under the city lights" fetchpriority="high" /></figure>
+      <div class="hero-text">
+        <p class="tag">✨ Twenty-five &amp; fabulous ✨</p>
+        <h1 class="title">Happy <span class="ordinal">25<sup>th</sup></span> Birthday<br /><span class="name">Tanu</span></h1>
+        <p class="subtitle">25 years of making every day brighter 💕</p>
+        <a href="#cake-section" class="scroll-hint">scroll down ↓</a>
+      </div>
+    </header>
+
+    <section id="cake-section" class="block">
+      <h2 class="section-title">Make a wish 🕯️</h2>
+      <p class="muted" id="cakeHint">25 candles' worth of wishes — close your eyes, make a wish, then tap the candles to blow them out!</p>
+      <p class="counter" id="candleCount">5 candles left</p>
+      <div class="cake">
+        <div class="candles" id="candles"></div>
+        <div class="tier tier-top"><div class="drip"></div></div>
+        <div class="tier tier-mid"><div class="drip"></div></div>
+        <div class="tier tier-bot"><div class="drip"></div></div>
+        <div class="plate"></div>
+      </div>
+      <p class="wish-done hidden" id="wishDone">Your wish is on its way to the stars 🌠</p>
+      <a href="#reasons" class="next-link hidden" id="wishNext">Next: why you're so special ↓</a>
+    </section>
+
+    <section id="reasons" class="block">
+      <h2 class="section-title">Why you're so special 💖</h2>
+      <p class="muted">Tap each card to reveal a reason</p>
+      <p class="counter" id="cardCount">0 of 6 discovered</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="family" class="block media-section">
+      <h2 class="section-title">Message from Family &amp; Friends 💌</h2>
+      <p class="muted">With all the love from the people who love you most.</p>
+      <div class="video-frame portrait">
+        <video controls playsinline preload="metadata" src="asserts/family.mp4#t=0.1"></video>
+        <div class="video-placeholder hidden">🎬<span>Video coming soon…</span></div>
+      </div>
+    </section>
+
+    <section id="aarti" class="block media-section">
+      <h2 class="section-title">Tanu Aarti 🪔</h2>
+      <p class="muted">A special aarti, only for our Tanu Mata 🙏</p>
+      <div class="aarti-card">
+        <div class="thali" id="thali">
+          <span class="diya">🪔</span>
+          <span class="petal p1">🌼</span><span class="petal p2">🌺</span>
+          <span class="petal p3">🌸</span><span class="petal p4">🌼</span>
+        </div>
+        <button class="btn" id="aartiBtn">▶ Play Aarti</button>
+        <audio id="aartiAudio" controls preload="metadata" src="asserts/Tanu_mata%20(1).mp3"></audio>
+      </div>
+    </section>
+
+    <section id="us" class="block media-section">
+      <h2 class="section-title">Us 💑</h2>
+      <div class="lock-card" id="lockCard">
+        <div class="lock-icon">🔒</div>
+        <p class="muted">This part is only for the two of us.<br />Enter the date that started it all.</p>
+        <form id="lockForm" class="lock-form" autocomplete="off">
+          <label class="date-field">
+            <span class="date-label" id="dateLabel">📅 Tap to pick our date</span>
+            <input type="date" id="lockDate" required aria-label="Our special date" />
+          </label>
+          <button class="btn" type="submit">Unlock 💖</button>
+        </form>
+        <p class="lock-error hidden" id="lockError">Hmm, that's not our date… try again 🥺</p>
+      </div>
+      <div class="us-content hidden" id="usContent">
+        <p class="muted">Every moment with you, all in one place. 💞</p>
+        <div class="us-letter">
+          <h3 class="sub-title">A little letter for you 💌</h3>
+          <div class="envelope" id="envelope">
+            <div class="env-flap"></div>
+            <div class="env-body"></div>
+            <div class="env-seal">💗</div>
+          </div>
+          <p class="muted" id="envHint">Tap the envelope</p>
+          <div class="letter hidden" id="letter">
+            <p id="letterText"></p>
+          </div>
+          <p class="muted small-hint hidden" id="letterSkip">Tap the letter to read it all at once</p>
+        </div>
+        <h3 class="sub-title">Our moments 🎞️</h3>
+        <div class="video-frame">
+          <video id="usVideo" controls playsinline preload="none" data-src="asserts/prd.mp4#t=0.1"></video>
+          <div class="video-placeholder hidden">🎬<span>Video coming soon…</span></div>
+        </div>
+        <div class="gallery us-gallery" id="usGallery"></div>
+      </div>
+    </section>
+
+    <footer class="finale">
+      <h2 class="title small">Happy 25th Birthday, <span class="name">Tanu</span> 🎂</h2>
+      <p>Here's to 25 beautiful years — may this one love you as much as I do. 💞</p>
+      <button class="btn" id="celebrateBtn">Celebrate again 🎉</button>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img alt="Memory" id="lightboxImg" />
+      <figcaption><span id="lbCaption"></span><span class="lb-count" id="lbCount"></span></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+  <button class="music-btn hidden" id="musicBtn" title="Play birthday song" aria-label="Play birthday song">🎵</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
